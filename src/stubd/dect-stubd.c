@@ -1187,6 +1187,7 @@ int main(int argc, char **argv)
 	s.base.cfg.dial_wait_ms = s.audio.dial_wait_ms;
 	s.base.cfg.alert_ms = s.audio.alert_ms;
 	s.base.cfg.bind_first = s.audio.bind_first;
+	s.base.cfg.bridge_only = s.audio.bridge_only;
 	s.base.cfg.no_call_status = s.audio.no_call_status;
 	s.base.cfg.all_call_status = s.audio.all_call_status;
 	s.base.cfg.nlr = s.audio.nlr;

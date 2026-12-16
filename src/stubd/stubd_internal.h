@@ -858,6 +858,13 @@ struct stubd {
 		unsigned alert_ms;
 		int      bind_first;
 		/*
+		 * bridgeonly: a number dialled while no bridge client is
+		 * connected is refused. Without it the base connects such a
+		 * call itself, which is what the bench runs want and what a
+		 * user hears as silence (issue #14); the service sets it.
+		 */
+		int      bridge_only;
+		/*
 		 * nocallstatus: no <<CALL-INFORMATION>> call status in our
 		 * answers to a handset's call. By default CONNECT carries
 		 * "CS call connect", which TS 102 527-3 §7.4.6.4.3 requires and
