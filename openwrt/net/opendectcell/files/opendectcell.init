@@ -888,6 +888,9 @@ start_service() {
 	if baresip_write; then
 		procd_open_instance baresip
 		procd_set_param command "$BARESIP" -f "$BS_DIR"
+		# The command line never changes, so procd compares what is in these: without this, Save & Apply
+		# left baresip running with the old SIP password (issue #13).
+		procd_set_param file "$BS_DIR/accounts" "$BS_DIR/config" "$BS_DIR/lines"
 		[ -n "$SIP_USER" ] && procd_set_param user "$SIP_USER"
 		procd_set_param stdout 1
 		procd_set_param stderr 1
